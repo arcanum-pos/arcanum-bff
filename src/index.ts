@@ -91,7 +91,7 @@ async function handle(request: Request, env: Env, _ctx: ExecutionContext): Promi
           // With compose (the installer's compose mode): a fingerprint of the
           // installation's settings, so the installer sees they're applied.
           // A short hash — nothing to learn from it.
-          ...(env.TRESJR_SETTINGS ? { settings: env.TRESJR_SETTINGS } : {}),
+          ...(env.ARCANUM_SETTINGS ? { settings: env.ARCANUM_SETTINGS } : {}),
         }),
         request,
         env

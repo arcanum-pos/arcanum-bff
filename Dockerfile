@@ -1,4 +1,4 @@
-# tresjr-bff — the front door — sessions, sign-in, the only Service to expose, self-hosted (SELF_HOSTING.md).
+# arcanum-bff — the front door — sessions, sign-in, the only Service to expose, self-hosted (SELF_HOSTING.md).
 # The same code as the Cloudflare Worker, bundled for Node (npm run build:node).
 # The bundle is plain JavaScript: built once, on the build machine's own
 # platform; only the image below is per architecture (amd64, arm64).
@@ -18,7 +18,7 @@ RUN npm run build:node
 FROM gcr.io/distroless/nodejs24-debian13@sha256:51e7a46572a894c9c7be64145d557fc3f9ae167d52b86aa9dcf8daea99d06e55
 LABEL org.opencontainers.image.source="https://github.com/arcanum-pos/arcanum-bff" \
       org.opencontainers.image.licenses="AGPL-3.0-or-later" \
-      org.opencontainers.image.description="tresjr bff — the front door — sessions, sign-in, the only Service to expose"
+      org.opencontainers.image.description="arcanum bff — the front door — sessions, sign-in, the only Service to expose"
 WORKDIR /app
 ENV NODE_ENV=production PORT=8080
 COPY --from=build --chown=1000:1000 /data /data
